@@ -1,0 +1,674 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+/* ================================
+   1. GLOBAL STYLING
+================================ */
+
+:root {
+    --cream: #faf7f2;
+    --coffee: #49332c;
+    --caramel: #c39772;
+    --soft-pink: #ead8cc;
+    --text: #49372f;
+    --white: #ffffff;
+    --dark: #241a16;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+}
+
+/* ================================
+   2. 3D INTRO SCREEN
+================================ */
+
+.intro-screen {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100svh;
+    z-index: 9999;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 50% 40%, #79513a, #261914 75%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 1s ease, visibility 1s ease;
+}
+
+.intro-screen.hide {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+#introCanvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+#introCanvas canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.intro-overlay {
+    position: relative;
+    z-index: 2;
+    width: 90%;
+    max-width: 750px;
+    text-align: center;
+    color: #fff8ef;
+    padding: 30px 20px;
+    pointer-events: none;
+}
+
+.intro-overlay button {
+    pointer-events: auto;
+}
+
+.intro-tag {
+    font-size: 11px;
+    letter-spacing: 5px;
+    margin-bottom: 22px;
+    color: #e9c9a9;
+}
+
+.intro-overlay h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(55px, 10vw, 110px);
+    font-weight: 600;
+    letter-spacing: 5px;
+    line-height: 1.1;
+    text-shadow: 0 8px 30px rgba(0,0,0,0.4);
+}
+
+.intro-subtitle {
+    font-size: 17px;
+    letter-spacing: 1px;
+    margin-top: 18px;
+    margin-bottom: 35px;
+    color: #f1dfd0;
+}
+
+.explore-btn {
+    padding: 16px 32px;
+    border-radius: 50px;
+    background: #f4dfcb;
+    color: #49332c;
+    font-weight: 700;
+    transition: 0.3s ease;
+}
+
+.explore-btn span {
+    margin-left: 12px;
+}
+
+.explore-btn:hover {
+    background: #fff;
+    transform: translateY(-4px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.skip-btn {
+    display: block;
+    margin: 18px auto 0;
+    background: transparent;
+    color: #f5e5d8;
+    text-decoration: underline;
+    font-size: 12px;
+}
+
+.intro-credit {
+    position: absolute;
+    bottom: 25px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    color: #e8cdb8;
+    font-size: 10px;
+    letter-spacing: 4px;
+    z-index: 2;
+}
+
+/* ================================
+   3. MAIN WEBSITE
+================================ */
+
+#mainWebsite {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 1s ease;
+}
+
+#mainWebsite.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* ================================
+   4. NAVBAR
+================================ */
+
+header {
+    position: relative;
+    z-index: 100;
+}
+
+.navbar {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    min-height: 75px;
+    padding: 18px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(250,247,242,0.94);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid rgba(73,51,44,0.08);
+}
+
+.brand {
+    text-decoration: none;
+    color: var(--coffee);
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+    font-weight: 700;
+}
+
+.nav-links {
+    display: flex;
+    gap: 35px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: var(--caramel);
+}
+
+/* ================================
+   5. HERO SECTION
+================================ */
+
+.hero {
+    min-height: 620px;
+    padding: 110px 8% 90px;
+    display: flex;
+    align-items: center;
+    background:
+        linear-gradient(90deg, rgba(250,247,242,0.98), rgba(250,247,242,0.75)),
+        radial-gradient(circle at 80% 40%, #d8b79e, #faf7f2 65%);
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::after {
+    content: "☕";
+    position: absolute;
+    right: 10%;
+    top: 18%;
+    font-size: clamp(150px, 25vw, 300px);
+    opacity: 0.08;
+    transform: rotate(-15deg);
+    pointer-events: none;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 760px;
+}
+
+.eyebrow {
+    font-size: 11px;
+    letter-spacing: 4px;
+    font-weight: 700;
+    color: #a4775a;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(45px, 6vw, 76px);
+    line-height: 1.12;
+    color: var(--coffee);
+    font-weight: 600;
+}
+
+.hero-description {
+    max-width: 480px;
+    margin-top: 25px;
+    color: #80695d;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+/* ================================
+   6. SEARCH AREA
+================================ */
+
+.search-area {
+    display: flex;
+    gap: 12px;
+    margin-top: 35px;
+    max-width: 650px;
+}
+
+.search-area input {
+    flex: 1;
+    min-width: 0;
+    padding: 17px 20px;
+    border: 1px solid #e2d1c3;
+    border-radius: 8px;
+    background: #fff;
+    color: var(--coffee);
+    outline: none;
+    transition: 0.3s;
+}
+
+.search-area input:focus {
+    border-color: var(--caramel);
+    box-shadow: 0 0 0 4px rgba(195,151,114,0.12);
+}
+
+.search-area button {
+    padding: 0 25px;
+    border-radius: 8px;
+    background: var(--coffee);
+    color: white;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.search-area button:hover {
+    background: #76513e;
+    transform: translateY(-2px);
+}
+
+.search-hint {
+    margin-top: 12px;
+    font-size: 12px;
+    color: #927d70;
+}
+
+/* ================================
+   7. LOCATION CONTROLS
+================================ */
+
+.controls {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 25px;
+}
+
+.controls label {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.controls select {
+    padding: 10px 15px;
+    border: 1px solid #e2d1c3;
+    border-radius: 7px;
+    background: white;
+    color: var(--coffee);
+}
+
+.location-btn {
+    padding: 12px 20px;
+    background: #e9d7c9;
+    color: var(--coffee);
+    border-radius: 7px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.location-btn:hover {
+    background: #d7bca7;
+    transform: translateY(-2px);
+}
+
+/* ================================
+   8. MESSAGE
+================================ */
+
+.message {
+    margin: 25px 8%;
+    padding: 15px 20px;
+    border-left: 3px solid var(--caramel);
+    background: #f1e8df;
+    border-radius: 4px;
+    font-size: 13px;
+    color: var(--coffee);
+}
+
+/* ================================
+   9. CAFE RESULTS
+================================ */
+
+.results-section {
+    padding: 75px 8%;
+}
+
+.section-heading {
+    margin-bottom: 35px;
+}
+
+.section-heading h2,
+.about-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(30px, 4vw, 44px);
+    color: var(--coffee);
+    margin-bottom: 10px;
+}
+
+.section-heading p:not(.eyebrow) {
+    color: #90796b;
+    font-size: 14px;
+}
+
+.cafe-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 25px;
+}
+
+.empty-message {
+    color: #90796b;
+    font-size: 14px;
+    padding: 20px 0;
+}
+
+/* Cafe cards */
+
+.cafe-card {
+    overflow: hidden;
+    border-radius: 14px;
+    background: white;
+    box-shadow: 0 5px 25px rgba(73,51,44,0.07);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+    cursor: pointer;
+}
+
+.cafe-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(73,51,44,0.15);
+}
+
+.cafe-card img {
+    display: block;
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+}
+
+.cafe-card-content {
+    padding: 20px;
+}
+
+.cafe-card h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--coffee);
+    font-size: 21px;
+    margin-bottom: 10px;
+}
+
+.cafe-card p {
+    color: #8b7669;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 8px;
+}
+
+.cafe-card button {
+    margin-top: 12px;
+    padding: 10px 17px;
+    border-radius: 6px;
+    background: var(--coffee);
+    color: white;
+}
+
+/* ================================
+   10. MORE CAFES
+================================ */
+
+.more-section {
+    background: #f2eae2;
+}
+
+/* ================================
+   11. MAP SECTION
+================================ */
+
+.map-section {
+    padding: 80px 8%;
+}
+
+#map {
+    width: 100%;
+    height: 450px;
+    margin-top: 30px;
+    border-radius: 15px;
+    overflow: hidden;
+    background: #e7ded5;
+    box-shadow: 0 8px 30px rgba(73,51,44,0.1);
+}
+
+.map-credit {
+    text-align: right;
+    font-size: 11px;
+    color: #9a8679;
+    margin-top: 12px;
+}
+
+/* ================================
+   12. ABOUT SECTION
+================================ */
+
+.about-section {
+    padding: 90px 12%;
+    text-align: center;
+    background: #e9d9cc;
+}
+
+.about-section h2 {
+    margin-bottom: 20px;
+}
+
+.about-section > p:last-child {
+    max-width: 650px;
+    margin: auto;
+    color: #796356;
+    line-height: 1.9;
+    font-size: 14px;
+}
+
+/* ================================
+   13. FOOTER
+================================ */
+
+footer {
+    padding: 25px;
+    text-align: center;
+    background: var(--coffee);
+    color: #f8eee5;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+/* ================================
+   14. HOVER EFFECTS
+================================ */
+
+.brand,
+.nav-links a,
+button {
+    transition: all 0.3s ease;
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+/* ================================
+   15. RESPONSIVE DESIGN
+================================ */
+
+@media (max-width: 768px) {
+
+    .navbar {
+        padding: 15px 5%;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .brand {
+        font-size: 20px;
+    }
+
+    .nav-links {
+        gap: 17px;
+    }
+
+    .nav-links a {
+        font-size: 11px;
+    }
+
+    .hero {
+        min-height: 570px;
+        padding: 80px 6%;
+    }
+
+    .hero h1 {
+        font-size: 47px;
+    }
+
+    .hero-description {
+        font-size: 14px;
+    }
+
+    .search-area {
+        flex-direction: column;
+    }
+
+    .search-area input,
+    .search-area button {
+        min-height: 50px;
+        width: 100%;
+    }
+
+    .controls {
+        align-items: flex-start;
+    }
+
+    .results-section,
+    .map-section {
+        padding: 55px 6%;
+    }
+
+    .cafe-grid {
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    }
+
+    #map {
+        height: 350px;
+    }
+
+    .intro-overlay h1 {
+        font-size: 55px;
+    }
+
+    .intro-tag {
+        letter-spacing: 3px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .nav-links {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .hero h1 {
+        font-size: 39px;
+    }
+
+    .hero {
+        padding-top: 65px;
+    }
+
+    .controls {
+        flex-direction: column;
+    }
+
+    .cafe-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .intro-overlay h1 {
+        font-size: 43px;
+        letter-spacing: 2px;
+    }
+
+    .intro-subtitle {
+        font-size: 14px;
+    }
+
+    .intro-tag {
+        font-size: 9px;
+    }
+}
+
+/* ================================
+   16. REDUCED MOTION
+================================ */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}

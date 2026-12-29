@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cafe Finder | Discover Your Happy Place</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- 3D INTRO SCREEN -->
+    <section id="introScreen" class="intro-screen">
+        <div id="introCanvas"></div>
+
+        <div class="intro-overlay">
+            <p class="intro-tag">A LITTLE COFFEE, A LITTLE MAGIC</p>
+            <h1>CAFE FINDER</h1>
+            <p class="intro-subtitle">Find your corner of comfort.</p>
+            <button id="exploreBtn" class="explore-btn">
+                Explore Cafes <span>↗</span>
+            </button>
+            <button id="skipIntro" class="skip-btn">Skip intro</button>
+        </div>
+        <div class="intro-credit">A WORLD MADE FOR COFFEE LOVERS</div>
+    </section>
+
+    <!-- MAIN WEBSITE -->
+    <div id="mainWebsite">
+
+        <header>
+            <nav class="navbar">
+                <a href="#" class="brand">☕ Cafe Finder</a>
+                <div class="nav-links">
+                    <a href="#discover">Discover</a>
+                    <a href="#mapSection">Map</a>
+                    <a href="#about">About</a>
+                </div>
+            </nav>
+        </header>
+
+        <main>
+            <section class="hero">
+                <div class="hero-content">
+                    <p class="eyebrow">YOUR NEXT LITTLE ESCAPE</p>
+                    <h1>Somewhere between<br>coffee and comfort.</h1>
+                    <p class="hero-description">
+                        Discover beautiful cafes, hidden corners
+                        and your next favourite coffee spot.
+                    </p>
+
+                    <div class="search-area">
+                        <input
+                            type="text"
+                            id="searchInput"
+                            placeholder="Search Delhi, Gurgaon, Jaipur..."
+                        >
+                        <button id="searchBtn">Find Cafes ↗</button>
+                    </div>
+
+                    <p class="search-hint">
+                        Search any city or area to discover cafes.
+                    </p>
+
+                    <div class="controls">
+                        <label for="radiusSelect">Nearby radius</label>
+                        <select id="radiusSelect">
+                            <option value="1000">1 km</option>
+                            <option value="3000" selected>3 km</option>
+                            <option value="5000">5 km</option>
+                            <option value="10000">10 km</option>
+                            <option value="20000">20 km</option>
+                        </select>
+
+                        <button id="locationBtn" class="location-btn">
+                            📍 Find Cafes Near Me
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <div id="message" class="message">
+                Search a city or use your current location to find cafes.
+            </div>
+
+            <section id="discover" class="results-section">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">HANDPICKED FOR YOUR MOOD</p>
+                        <h2>Top Cafe Matches</h2>
+                        <p>Places you might fall in love with.</p>
+                    </div>
+                </div>
+                <div id="popularCafes" class="cafe-grid">
+                    <p class="empty-message">Your cafe discoveries will appear here.</p>
+                </div>
+            </section>
+
+            <section class="results-section more-section">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">THERE'S MORE TO EXPLORE</p>
+                        <h2>More Nearby Cafes</h2>
+                        <p>More little places worth discovering.</p>
+                    </div>
+                </div>
+                <div id="allCafes" class="cafe-grid">
+                    <p class="empty-message">More cafes will appear here.</p>
+                </div>
+            </section>
+
+            <section id="mapSection" class="map-section">
+                <div class="section-heading">
+                    <p class="eyebrow">FIND YOUR WAY</p>
+                    <h2>Explore on the Map</h2>
+                    <p>Click a marker to see cafe information.</p>
+                </div>
+                <div id="map"></div>
+                <p class="map-credit">Map and place information provided by Google.</p>
+            </section>
+
+            <section id="about" class="about-section">
+                <p class="eyebrow">OUR LITTLE PROJECT</p>
+                <h2>More than just finding coffee.</h2>
+                <p>
+                    Cafe Finder helps you discover cafes in different cities
+                    and around your current location. Find new places,
+                    explore their details and plan your next cafe visit.
+                </p>
+            </section>
+        </main>
+
+        <footer>
+            Made with ☕ and a little love for cafes.
+        </footer>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+    <script type="module" src="intro.js"></script>
+</body>
+</html>
